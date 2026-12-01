@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scope_bg">
+
+    <!-- Top Measurement HUD Bar -->
+    <LinearLayout
+        android:id="@+id/topHudBar"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:background="@color/panel_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#1D352B"
+            android:paddingStart="8dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="3dp"
+            android:text="DEMO"
+            android:textColor="#69F0AE"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvMeasurements"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:maxLines="1"
+            android:text="Vpp: --   Vmax: --   Vmin: --   Vrms: --   Freq: --"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvFps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="60 FPS"
+            android:textColor="@color/text_muted"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Main Hardware-Accelerated Oscilloscope Canvas -->
+    <com.stm32scope.app.ScopeView
+        android:id="@+id/scopeView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/rightPanelScroll"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topHudBar" />
+
+    <!-- Right Control Sidebar -->
+    <ScrollView
+        android:id="@+id/rightPanelScroll"
+        android:layout_width="136dp"
+        android:layout_height="0dp"
+        android:background="@color/panel_bg"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topHudBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="6dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConnect"
+                style="@style/ScopeControlButton"
+                android:text="USB CONNECT"
+                app:backgroundTint="@color/btn_connect" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRunHold"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="RUN"
+                    app:backgroundTint="@color/btn_active" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSingle"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="SNGL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAuto"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="AUTO" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnViewMode"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="TIME" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp"
+                android:background="@color/divider" />
+
+            <!-- V/div -->
+            <TextView
+                android:id="@+id/tvVdivLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="V/DIV: 0.50V"
+                android:textColor="@color/accent_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnVdivMinus"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="-" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnVdivPlus"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="+" />
+            </LinearLayout>
+
+            <!-- T/div -->
+            <TextView
+                android:id="@+id/tvTdivLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="TIME: 1.0x"
+                android:textColor="@color/accent_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTdivMinus"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="-" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTdivPlus"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="+" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp"
+                android:background="@color/divider" />
+
+            <!-- Trigger controls -->
+            <TextView
+                android:id="@+id/tvTrigLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="TRIG: 1.65V"
+                android:textColor="@color/accent_amber"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <SeekBar
+                android:id="@+id/seekTrigger"
+                android:layout_width="match_parent"
+                android:layout_height="26dp"
+                android:max="1000"
+                android:progress="500"
+                android:progressTint="@color/accent_amber"
+                android:thumbTint="@color/accent_amber" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrigMode"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="AUTO" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrigEdge"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="RISE" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp"
+                android:background="@color/divider" />
+
+            <!-- Source / Protocol / Probe -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProtocol"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:text="BIN" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProbe"
+                    style="@style/ScopeControlButton"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:text="1X" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDemoWave"
+                style="@style/ScopeControlButton"
+                android:text="DEMO: SINE" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportCsv"
+                style="@style/ScopeControlButton"
+                android:text="SAVE CSV" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
